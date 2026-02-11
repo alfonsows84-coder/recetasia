@@ -1,0 +1,7 @@
+{
+  "name": "Receta IA - Chef Inteligente",
+  "description": "Una plataforma integral para la gestión de cocina: planificación de comidas, control de caducidad con IA, escaneo de tickets, importación inteligente de recetas y optimización de listas de la compra por supermercado.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Receta IA</title>
+    
+    <!-- PWA / iOS Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Receta IA">
+    <link rel="apple-touch-icon" href="https://img.icons8.com/fluency/512/chef-hat.png">
+    <link rel="icon" type="image/png" href="https://img.icons8.com/fluency/96/chef-hat.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#059669">
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+        window.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#059669",
+                        secondary: "#f48c25",
+                        danger: "#ef4444",
+                        warning: "#f59e0b",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#0a1a12",
+                    },
+                    fontFamily: {
+                        sans: ['Work Sans', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'ios': '1.25rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        body { 
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+            background: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=2000&q=80') no-repeat fixed center/cover;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.7) 100%);
+            z-index: -1;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body::before { 
+                background: linear-gradient(180deg, rgba(10, 26, 18, 0.6) 0%, rgba(10, 26, 18, 0.85) 100%); 
+            }
+        }
+
+        header {
+            padding-top: calc(1rem + env(safe-area-inset-top));
+        }
+        nav {
+            padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+        }
+        #root:empty::before {
+            content: "Chef IA Preparando...";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: bold;
+            color: #059669;
+            background: #f8f7f5;
+            z-index: 1000;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.4"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="text-slate-900 dark:text-slate-100 font-sans">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
